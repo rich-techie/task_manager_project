@@ -16,11 +16,14 @@ def get_db_connection():
     Establishes a connection to the MySQL database.
     """
     try:
+        db_port = int(os.environ.get("DB_PORT", 3306))
+
         connection = mysql.connector.connect(
             host=os.getenv("DB_HOST", "localhost"),
             user=os.getenv("DB_USER", "root"),
             password=os.getenv("DB_PASS", ""),
             database=os.getenv("DB_NAME", "student_workshop"),
+            port=db_port,
             charset='utf8',
             connect_timeout=5
         )
